@@ -1,0 +1,29 @@
+// Cole estas regras no Firebase Console > Firestore > Regras
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuth() { return request.auth != null; }
+    function isAdmin() {
+      return isAuth() && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.perfil == 'admin';
+    }
+    function isServo() {
+      return isAuth() && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.perfil in ['admin', 'servo'];
+    }
+
+    match /usuarios/{uid} {
+      allow read: if isAuth();
+      allow write: if isAdmin();
+    }
+    match /publicacoes/{id} {
+      allow read: if isAuth();
+      allow create, delete: if isAdmin();
+      allow update: if isServo();
+    }
+    match /movimentacoes/{id} {
+      allow read: if isAuth();
+      allow create: if isServo();
+      allow update, delete: if isAdmin();
+    }
+  }
+}

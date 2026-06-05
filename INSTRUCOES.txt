@@ -1,0 +1,40 @@
+# INSTRUÇÕES DE CONFIGURAÇÃO
+
+## 1. Habilitar autenticação no Firebase
+
+1. Acesse console.firebase.google.com
+2. Selecione o projeto balcao01
+3. No menu lateral clique em "Authentication"
+4. Clique em "Começar"
+5. Clique em "Email/Senha"
+6. Ative a primeira opção e salve
+
+## 2. Criar o primeiro usuário administrador
+
+1. Ainda em Authentication, clique em "Adicionar usuário"
+2. Digite o email e senha do administrador
+3. Copie o UID gerado
+4. Vá em Firestore > Dados
+5. Clique em "+ Iniciar coleção" e crie: usuarios
+6. Crie um documento com ID = o UID copiado
+7. Adicione os campos:
+   - nome: "Seu Nome"
+   - email: "seu@email.com"
+   - perfil: "admin"
+   - criadoEm: (data atual)
+
+## 3. Aplicar regras de segurança
+
+1. No Firebase Console vá em Firestore > Regras
+2. Substitua o conteúdo pelo que está em REGRAS_FIREBASE.txt
+3. Publique
+
+## 4. Instalar e rodar
+
+npm install
+npm run dev
+
+## 5. Deploy no Vercel
+
+Envie todos os arquivos para o GitHub (sem a pasta node_modules)
+Conecte ao Vercel e clique em Deploy
